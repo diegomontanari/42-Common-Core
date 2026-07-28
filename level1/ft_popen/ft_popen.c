@@ -22,9 +22,9 @@
 
 int	ft_popen(const char *file, char *const argv[], char type)
 {
-	int		fd[2];
-	pid_t	pid;
-	int		read_end;
+	int		fd[2];		/* the two pipe ends: fd[0] = read, fd[1] = write */
+	pid_t	pid;		/* fork()'s return value: -1 on error, 0 in the child, child's PID in the parent */
+	int		read_end;	/* 1 if type == 'r' (parent reads), 0 if type == 'w' (parent writes) */
 
 	/*
 	 * Validate the parameters BEFORE opening any resource: if
