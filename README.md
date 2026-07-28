@@ -1,98 +1,99 @@
 # 42-exam04
 
-Preparazione per l'exam rank 04 della 42. Questo repo raccoglie i sorgenti
-scritti durante la preparazione e gli appunti sulla struttura dell'esame e
-sull'ordine consigliato per affrontare gli esercizi.
+Prep for 42's exam rank 04. This repo collects the source files written
+during preparation, plus notes on the exam structure and the recommended
+order for tackling the exercises.
 
-## Struttura dell'esame
+## Exam structure
 
-L'exam rank 04 è organizzato su due livelli:
+Exam rank 04 is organized into two levels:
 
-- **Livello 1**: `ft_popen`, `picoshell`, `sandbox`
-- **Livello 2**: `vbc`, `argo`
+- **Level 1**: `ft_popen`, `picoshell`, `sandbox`
+- **Level 2**: `vbc`, `argo`
 
-I due livelli sono legati a due famiglie di concetti diverse: processi, pipe
-e segnali per il livello 1; parsing ricorsivo per il livello 2. Gli esercizi
-di livello 1 sono la base concettuale su cui si costruiscono eventuali
-esercizi affini nel ramo processi/pipe/segnali, mentre `vbc` e `argo` sono
-una coppia a parte (parsing), indipendente dal resto. Per le regole esatte
-su come i livelli contano ai fini del voto, fai riferimento al regolamento
-ufficiale dell'exam su intra, non a queste note.
+The two levels are tied to two different concept families: processes, pipes
+and signals for level 1; recursive-descent parsing for level 2. The level 1
+exercises are the conceptual base for any related work in the
+processes/pipes/signals branch, while `vbc` and `argo` are a separate pair
+(parsing), independent from the rest. For the exact rules on how the levels
+count toward the grade, check the official exam rules on intra, not these
+notes.
 
-## Cosa fare in ciascun esercizio
+## What to do in each exercise
 
-### Livello 1
+### Level 1
 
 - **`ft_popen`** — `int ft_popen(const char *file, char *const argv[], char type)`
-  Reimplementazione a mano della `popen()` della libc: lancia `file` con
-  `execvp`, e restituisce un fd collegato al suo stdout (`type == 'r'`) o al
-  suo stdin (`type == 'w'`). Un solo `fork` + una sola `pipe`.
+  Hand-rolled reimplementation of libc's `popen()`: launches `file` with
+  `execvp`, and returns an fd connected to its stdout (`type == 'r'`) or its
+  stdin (`type == 'w'`). A single `fork` + a single `pipe`.
 
 - **`picoshell`** — `int picoshell(char **cmds[])`
-  Esegue una pipeline di N comandi (tipo `cmd1 | cmd2 | cmd3`), collegando
-  l'output di ognuno all'input del successivo. Serve una `pipe` per ogni
-  collegamento e un `fork` per ogni comando; il padre chiude tutto e fa
-  `wait` su tutti i figli prima di ritornare.
+  Runs a pipeline of N commands (like `cmd1 | cmd2 | cmd3`), connecting the
+  output of each one to the input of the next. Needs one `pipe` per
+  connection and one `fork` per command; the parent closes everything and
+  `wait`s on all children before returning.
 
 - **`sandbox`** — `int sandbox(void (*f)(void), unsigned int timeout, bool verbose)`
-  Esegue la funzione `f` in un processo figlio isolato e ne valuta il
-  comportamento: se termina/viene stoppata da un segnale, se esce con un
-  codice diverso da 0, o se va in timeout, la funzione è "bad" (0),
-  altrimenti "nice" (1). Usa `fork`, `alarm`/`sigaction` per il timeout e
-  `waitpid` per raccogliere l'esito, senza mai lasciare processi zombie.
+  Runs the function `f` in an isolated child process and evaluates its
+  behavior: if it's terminated/stopped by a signal, if it exits with a code
+  other than 0, or if it times out, the function is "bad" (0), otherwise
+  "nice" (1). Uses `fork`, `alarm`/`sigaction` for the timeout, and
+  `waitpid` to collect the outcome, never leaving zombie processes behind.
 
-### Livello 2
+### Level 2
 
-- **`vbc`** — programma che valuta un'espressione matematica (`+`, `*`,
-  parentesi, cifre singole) passata come argomento da riga di comando.
-  Parser ricorsivo discendente: `expr` (somma di `term`) → `term` (prodotto
-  di `factor`) → `factor` (una cifra o `(expr)` tra parentesi). Gli errori di
-  sintassi vanno stampati nel formato richiesto ed uscire con codice 1.
+- **`vbc`** — a program that evaluates a math expression (`+`, `*`,
+  parentheses, single digits) passed as a command-line argument.
+  Recursive-descent parser: `expr` (sum of `term`) → `term` (product of
+  `factor`) → `factor` (a digit or `(expr)` in parentheses). Syntax errors
+  must be printed in the required format, exiting with code 1.
 
-- **`argo`** — `int argo(json *dst, FILE *stream)`, parser JSON minimale
-  (numeri interi, stringhe con escape di `\"` e `\\`, mappe) che costruisce
-  un AST e lo ristampa identico all'input. Stesso pattern di `vbc`
-  (recursive descent), ma letto carattere per carattere da uno stream con
-  `getc`/`ungetc`, con gestione della memoria dinamica per l'AST.
+- **`argo`** — `int argo(json *dst, FILE *stream)`, a minimal JSON parser
+  (integers, strings with `\"` and `\\` escaping, maps) that builds an AST
+  and prints it back identical to the input. Same pattern as `vbc`
+  (recursive descent), but read character by character from a stream with
+  `getc`/`ungetc`, with dynamic memory management for the AST.
 
-## Da dove iniziare — appunti sulla difficoltà relativa
+## Where to start — notes on relative difficulty
 
 **`ft_popen`**
-È il più semplice concettualmente: una sola pipe, un solo fork. Buona base.
+The simplest one conceptually: a single pipe, a single fork. Good
+foundation.
 
 **`picoshell`**
-È concettualmente `ft_popen` ripetuto N volte incatenato: più complesso da
-gestire per via del numero di fd da chiudere correttamente (qui si perde la
-maggior parte dei punti se lasci fd aperti).
+Conceptually `ft_popen` chained N times: more complex to manage because of
+the number of fds that need to be closed correctly (this is where most
+points are lost if you leave fds open).
 
 **`sandbox`**
-È il più "isolato" concettualmente (niente pipe, ma introduce
-segnali/alarm/waitpid che ti servono comunque per gli altri due sotto il
-cofano).
+The most "isolated" conceptually (no pipes, but it introduces
+signals/alarm/waitpid, which you'll need for the other two under the hood
+anyway).
 
-> **Consiglio**: comincia da `ft_popen`. È il mattone di base (fork + pipe +
-> dup2 + execvp) e una volta capito bene quello, `picoshell` è praticamente
-> "`ft_popen` ripetuto in loop" e `sandbox` ti aggiunge solo la parte
-> wait/segnali che è comunque utile sapere per entrambi.
+> **Advice**: start with `ft_popen`. It's the basic building block (fork +
+> pipe + dup2 + execvp), and once you've nailed it, `picoshell` is
+> basically "`ft_popen` repeated in a loop" and `sandbox` only adds the
+> wait/signals part, which is useful to know for both anyway.
 
 **`vbc`**
-È l'esercizio più "algoritmico" della lista, niente processi o pipe, solo
-parsing e ricorsione.
+The most "algorithmic" exercise of the list, no processes or pipes, just
+parsing and recursion.
 
 **`argo`**
-È concettualmente `vbc` ma con un token set più ricco (stringhe, escape,
-struttura chiave-valore) e con gestione della memoria (AST dinamico) invece
-di semplice calcolo.
+Conceptually `vbc` but with a richer token set (strings, escaping,
+key-value structure) and with memory management (dynamic AST) instead of
+simple computation.
 
-> **Riassumendo la coppia**: `vbc` e `argo` sono entrambi parser ricorsivi
-> discendenti, stesso pattern mentale, solo grammatica diversa. Se prendi
-> bene `vbc` (più semplice, solo numeri/operatori), `argo` diventa "`vbc` +
-> stringhe + struct dinamiche".
+> **Summing up the pair**: `vbc` and `argo` are both recursive-descent
+> parsers, same mental pattern, just a different grammar. If you nail
+> `vbc` (simpler, only numbers/operators), `argo` becomes "`vbc` + strings
+> + dynamic structs".
 
-## Stato di avanzamento
+## Progress
 
-- [x] `ft_popen` — implementato e testato (fd leak, casi limite, comando
-      inesistente, parametri invalidi)
+- [x] `ft_popen` — implemented and tested (fd leaks, edge cases,
+      nonexistent command, invalid parameters)
 - [ ] `picoshell`
 - [ ] `sandbox`
 - [ ] `vbc`

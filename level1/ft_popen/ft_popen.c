@@ -1,21 +1,20 @@
 /*
- * ft_popen — reimplementazione "a mano" della popen() della libc.
+ * ft_popen — hand-rolled reimplementation of libc's popen().
  *
  * int ft_popen(const char *file, char *const argv[], char type);
  *
- * Lancia l'eseguibile `file` (con argomenti `argv`, passati direttamente
- * a execvp) in un processo figlio, e restituisce al chiamante un file
- * descriptor collegato a quel processo:
- *   - type == 'r' -> il chiamante LEGGE l'output del comando
- *                    (il figlio scrive su stdout)
- *   - type == 'w' -> il chiamante SCRIVE l'input del comando
- *                    (il figlio legge da stdin)
+ * Launches the executable `file` (with arguments `argv`, passed directly
+ * to execvp) in a child process, and returns to the caller a file
+ * descriptor connected to that process:
+ *   - type == 'r' -> the caller READS the command's output
+ *                    (the child writes to stdout)
+ *   - type == 'w' -> the caller WRITES the command's input
+ *                    (the child reads from stdin)
  *
- * Ritorna il fd in caso di successo, -1 in caso di errore o parametri
- * invalidi.
+ * Returns the fd on success, -1 on error or invalid parameters.
  *
- * Allowed functions tipiche per questo esercizio: pipe, fork, dup2,
- * close, execvp, exit (+ unistd.h/stdlib.h per le dichiarazioni).
+ * Typical allowed functions for this exercise: pipe, fork, dup2, close,
+ * execvp, exit (+ unistd.h/stdlib.h for the declarations).
  */
 
 #include <unistd.h>
@@ -28,36 +27,36 @@ int	ft_popen(const char *file, char *const argv[], char type)
 	int		read_end;
 
 	/*
-	 * Validazione dei parametri PRIMA di aprire qualsiasi risorsa:
-	 * se qualcosa non va, possiamo ritornare -1 senza dover chiudere
-	 * niente (nessun fd è ancora stato aperto).
+	 * Validate the parameters BEFORE opening any resource: if
+	 * something is wrong, we can return -1 without having to close
+	 * anything (no fd has been opened yet).
 	 */
 	if (!file || !argv || (type != 'r' && type != 'w'))
 		return (-1);
 
 	/*
-	 * pipe() crea una coppia di fd collegati:
-	 *   fd[0] = estremità di LETTURA
-	 *   fd[1] = estremità di SCRITTURA
-	 * (quello che scrivi in fd[1] lo leggi da fd[0])
+	 * pipe() creates a pair of connected fds:
+	 *   fd[0] = READ end
+	 *   fd[1] = WRITE end
+	 * (whatever you write to fd[1] you read back from fd[0])
 	 */
 	if (pipe(fd) == -1)
 		return (-1);
 
 	/*
-	 * read_end ci dice, in modo compatto, quale semantica stiamo usando:
-	 *   - se type == 'r' (1): il FIGLIO scrive (fd[1]), il PADRE legge (fd[0])
-	 *   - se type == 'w' (0): il FIGLIO legge (fd[0]), il PADRE scrive (fd[1])
-	 * Lo usiamo per evitare di duplicare tutta la logica in due blocchi
-	 * if/else identici per 'r' e 'w'.
+	 * read_end tells us, compactly, which semantics we're using:
+	 *   - if type == 'r' (1): the CHILD writes (fd[1]), the PARENT reads (fd[0])
+	 *   - if type == 'w' (0): the CHILD reads (fd[0]), the PARENT writes (fd[1])
+	 * We use it to avoid duplicating all the logic into two identical
+	 * if/else blocks for 'r' and 'w'.
 	 */
 	read_end = (type == 'r');
 
 	pid = fork();
 	if (pid == -1)
 	{
-		/* fork fallita: la pipe è inutile, chiudiamo ENTRAMBI i lati
-		 * per non lasciare fd leak, poi segnaliamo l'errore. */
+		/* fork failed: the pipe is useless, close BOTH ends so we
+		 * don't leak fds, then report the error. */
 		close(fd[0]);
 		close(fd[1]);
 		return (-1);
@@ -65,49 +64,49 @@ int	ft_popen(const char *file, char *const argv[], char type)
 
 	if (pid == 0)
 	{
-		/* ----- PROCESSO FIGLIO ----- */
+		/* ----- CHILD PROCESS ----- */
 
 		/*
-		 * Colleghiamo l'estremità giusta della pipe allo stdin/stdout
-		 * del figlio, così quando poi farà execvp, il nuovo programma
-		 * userà automaticamente la pipe come se fosse la sua I/O
-		 * standard, senza saperlo nemmeno.
+		 * Connect the correct end of the pipe to the child's
+		 * stdin/stdout, so that once it execvp's, the new program
+		 * will automatically use the pipe as its standard I/O,
+		 * without even knowing it.
 		 *
-		 * type == 'r' -> il figlio deve SCRIVERE  -> dup2(fd[1], STDOUT)
-		 * type == 'w' -> il figlio deve LEGGERE   -> dup2(fd[0], STDIN)
+		 * type == 'r' -> the child must WRITE -> dup2(fd[1], STDOUT)
+		 * type == 'w' -> the child must READ  -> dup2(fd[0], STDIN)
 		 */
 		if (dup2(fd[read_end ? 1 : 0],
 				read_end ? STDOUT_FILENO : STDIN_FILENO) == -1)
 			exit(1);
 
 		/*
-		 * Una volta fatto dup2, i due fd ORIGINALI della pipe (fd[0]
-		 * e fd[1]) sono ridondanti: lo stdin/stdout del figlio è già
-		 * collegato correttamente. Se non li chiudiamo qui, il
-		 * programma lanciato da execvp li eredita comunque -> fd leak
-		 * silenzioso che i tester controllano sempre.
+		 * Once dup2 is done, the two ORIGINAL pipe fds (fd[0] and
+		 * fd[1]) are redundant: the child's stdin/stdout is already
+		 * wired up correctly. If we don't close them here, the
+		 * program launched by execvp inherits them anyway -> a
+		 * silent fd leak that testers always check for.
 		 */
 		close(fd[0]);
 		close(fd[1]);
 
 		/*
-		 * execvp sostituisce l'immagine del processo corrente con
-		 * quella di `file`. Se questa chiamata ritorna, vuol dire che
-		 * è FALLITA (comando non trovato, permessi, ecc): usciamo
-		 * con exit(1) per segnalarlo al padre tramite wait/waitpid.
+		 * execvp replaces the current process image with `file`'s.
+		 * If this call returns, it means it FAILED (command not
+		 * found, permissions, etc): exit(1) to report it to the
+		 * parent via wait/waitpid.
 		 */
 		execvp(file, argv);
 		exit(1);
 	}
 
-	/* ----- PROCESSO PADRE ----- */
+	/* ----- PARENT PROCESS ----- */
 
 	/*
-	 * Il padre tiene solo l'estremità che gli serve davvero e chiude
-	 * l'altra. Se non chiudiamo il lato inutilizzato, per esempio in
-	 * modalità 'r' non vedremmo mai EOF quando il figlio finisce di
-	 * scrivere, perché il padre stesso terrebbe aperta anche
-	 * l'estremità di scrittura.
+	 * The parent only keeps the end it actually needs and closes the
+	 * other one. If we don't close the unused end, for example in 'r'
+	 * mode we would never see EOF once the child finishes writing,
+	 * because the parent itself would still be holding the write end
+	 * open.
 	 */
 	close(fd[read_end ? 1 : 0]);
 
