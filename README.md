@@ -11,12 +11,13 @@ L'exam rank 04 è organizzato su due livelli:
 - **Livello 1**: `ft_popen`, `picoshell`, `sandbox`
 - **Livello 2**: `vbc`, `argo`
 
-I due livelli sono legati agli stessi concetti di base (processi, pipe,
-segnali per il livello 1; parsing ricorsivo per il livello 2), ma il livello 2
-è più impegnativo e vale di più: gli esercizi di livello 1 sono la base
-concettuale su cui si costruiscono quelli di livello 2 del ramo
-processi/pipe/segnali, mentre `vbc` e `argo` sono una coppia a parte
-(parsing), indipendente dal resto.
+I due livelli sono legati a due famiglie di concetti diverse: processi, pipe
+e segnali per il livello 1; parsing ricorsivo per il livello 2. Gli esercizi
+di livello 1 sono la base concettuale su cui si costruiscono eventuali
+esercizi affini nel ramo processi/pipe/segnali, mentre `vbc` e `argo` sono
+una coppia a parte (parsing), indipendente dal resto. Per le regole esatte
+su come i livelli contano ai fini del voto, fai riferimento al regolamento
+ufficiale dell'exam su intra, non a queste note.
 
 ## Cosa fare in ciascun esercizio
 
