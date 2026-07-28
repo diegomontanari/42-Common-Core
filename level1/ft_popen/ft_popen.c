@@ -1,5 +1,5 @@
 /*
- * ft_popen — hand-rolled reimplementation of libc's popen().
+ * ft_popen: hand-rolled reimplementation of libc's popen().
  *
  * int ft_popen(const char *file, char *const argv[], char type);
  *

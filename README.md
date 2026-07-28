@@ -23,18 +23,18 @@ notes.
 
 ### Level 1
 
-- **`ft_popen`** — `int ft_popen(const char *file, char *const argv[], char type)`
+- **`ft_popen`**: `int ft_popen(const char *file, char *const argv[], char type)`
   Hand-rolled reimplementation of libc's `popen()`: launches `file` with
   `execvp`, and returns an fd connected to its stdout (`type == 'r'`) or its
   stdin (`type == 'w'`). A single `fork` + a single `pipe`.
 
-- **`picoshell`** — `int picoshell(char **cmds[])`
+- **`picoshell`**: `int picoshell(char **cmds[])`
   Runs a pipeline of N commands (like `cmd1 | cmd2 | cmd3`), connecting the
   output of each one to the input of the next. Needs one `pipe` per
   connection and one `fork` per command; the parent closes everything and
   `wait`s on all children before returning.
 
-- **`sandbox`** — `int sandbox(void (*f)(void), unsigned int timeout, bool verbose)`
+- **`sandbox`**: `int sandbox(void (*f)(void), unsigned int timeout, bool verbose)`
   Runs the function `f` in an isolated child process and evaluates its
   behavior: if it's terminated/stopped by a signal, if it exits with a code
   other than 0, or if it times out, the function is "bad" (0), otherwise
@@ -43,19 +43,19 @@ notes.
 
 ### Level 2
 
-- **`vbc`** — a program that evaluates a math expression (`+`, `*`,
+- **`vbc`**: a program that evaluates a math expression (`+`, `*`,
   parentheses, single digits) passed as a command-line argument.
   Recursive-descent parser: `expr` (sum of `term`) → `term` (product of
   `factor`) → `factor` (a digit or `(expr)` in parentheses). Syntax errors
   must be printed in the required format, exiting with code 1.
 
-- **`argo`** — `int argo(json *dst, FILE *stream)`, a minimal JSON parser
+- **`argo`**: `int argo(json *dst, FILE *stream)`, a minimal JSON parser
   (integers, strings with `\"` and `\\` escaping, maps) that builds an AST
   and prints it back identical to the input. Same pattern as `vbc`
   (recursive descent), but read character by character from a stream with
   `getc`/`ungetc`, with dynamic memory management for the AST.
 
-## Where to start — notes on relative difficulty
+## Where to start: notes on relative difficulty
 
 **`ft_popen`**
 The simplest one conceptually: a single pipe, a single fork. Good
@@ -92,7 +92,7 @@ simple computation.
 
 ## Progress
 
-- [x] `ft_popen` — implemented and tested (fd leaks, edge cases,
+- [x] `ft_popen`: implemented and tested (fd leaks, edge cases,
       nonexistent command, invalid parameters)
 - [ ] `picoshell`
 - [ ] `sandbox`
