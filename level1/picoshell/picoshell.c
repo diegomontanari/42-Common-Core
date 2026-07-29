@@ -32,6 +32,9 @@ int	picoshell(char **cmds[])
 	int		prev_read;
 	int		i;
 
+	/* an empty pipeline (no commands at all) has nothing to run */
+	if (!cmds || !cmds[0])
+		return (1);
 	prev_read = -1;
 	i = 0;
 	while (cmds[i])
