@@ -94,7 +94,7 @@ simple computation.
 
 - [x] `ft_popen`: implemented and tested (fd leaks, edge cases,
       nonexistent command, invalid parameters)
-- [ ] `picoshell`
+- [x] `picoshell`: implemented and tested (fd leaks, invalid command mid-pipeline, single command, long pipelines)
 - [ ] `sandbox`
 - [ ] `vbc`
 - [ ] `argo`
