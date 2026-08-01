@@ -96,5 +96,5 @@ simple computation.
       nonexistent command, invalid parameters)
 - [x] `picoshell`: implemented and tested (fd leaks, invalid command mid-pipeline, single command, long pipelines)
 - [ ] `sandbox`
-- [x] `vbc`: implemented and tested against 40+ cases (all subject examples, edge cases like empty input, trailing garbage, double operators, unbalanced/misplaced parentheses)
+- [x] `vbc`: two implementations, tree-free (vbc.c) and AST-based (vbc_tree.c), both tested against 47 cases with zero mismatches between them and zero leaks
 - [ ] `argo`
