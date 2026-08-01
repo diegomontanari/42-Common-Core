@@ -97,4 +97,4 @@ simple computation.
 - [x] `picoshell`: implemented and tested (fd leaks, invalid command mid-pipeline, single command, long pipelines)
 - [ ] `sandbox`
 - [x] `vbc`: two implementations, tree-free (vbc.c) and AST-based (vbc_tree.c), both tested against 47 cases with zero mismatches between them and zero leaks
-- [ ] `argo`
+- [x] `argo`: minimal JSON parser (numbers, strings, maps), self-contained argo.c. Tested against 8/8 subject examples, 300+ fuzzed inputs against 5 independent public implementations with zero mismatches, zero leaks (checked with `leaks`), and passes both the official examshell tester and the third-party martamakes/42-exam-rank-42 tester with no modifications to either
