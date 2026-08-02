@@ -95,6 +95,6 @@ simple computation.
 - [x] `ft_popen`: implemented and tested (fd leaks, edge cases,
       nonexistent command, invalid parameters)
 - [x] `picoshell`: implemented and tested (fd leaks, invalid command mid-pipeline, single command, long pipelines)
-- [ ] `sandbox`
+- [x] `sandbox`: alarm()+sigaction()-based timeout with a proper old-handler save/restore and an explicit non-blocking (`WNOHANG`) path for the `timeout == 0` edge case (`alarm(0)` cancels rather than fires immediately, a gap found in every public reference implementation compared). Verified with a zombie-check after every call, back-to-back calls to confirm no leftover pending alarm, and passes both the official examshell tester and the third-party martamakes/42-exam-rank-42 tester with no modifications to either
 - [x] `vbc`: two implementations, tree-free (vbc.c) and AST-based (vbc_tree.c), both tested against 47 cases with zero mismatches between them and zero leaks
 - [x] `argo`: minimal JSON parser (numbers, strings, maps), self-contained argo.c. Tested against 8/8 subject examples, 300+ fuzzed inputs against 5 independent public implementations with zero mismatches, zero leaks (checked with `leaks`), and passes both the official examshell tester and the third-party martamakes/42-exam-rank-42 tester with no modifications to either
