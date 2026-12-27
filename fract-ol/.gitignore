@@ -1,0 +1,6 @@
+*.o
+*.a
+fractol
+mlx_linux/Makefile.gen
+mlx_linux/test/mlx-test
+.DS_Store
