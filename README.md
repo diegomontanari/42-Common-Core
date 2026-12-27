@@ -15,7 +15,7 @@ A programming school with **no teachers, no lectures and no tuition fees**, born
 - **Other students grade you.** You explain your code line by line to someone who can fail you.
 - **Exams are on a school computer**, with no internet and no notes.
 
-The **Common Core** is the main path. It is made of circles, and a circle opens only when the one before it is complete.
+The **Common Core** is the main path. It is made of seven circles, from 0 to 6, and each one gets harder.
 
 ## Projects
 
@@ -39,13 +39,13 @@ The **Common Core** is the main path. It is made of circles, and a circle opens 
 <tr><td><a href="https://github.com/diegomontanari/42-minitalk"><b>minitalk</b></a></td><td>Two programs that talk using only two Unix signals. <a href="https://diegomontanari.com/2025/09/28/segnali-unix-il-cuore-della-comunicazione-tra-processi-minitalk-42/">Article</a></td><td>Systems</td></tr>
 <tr><td rowspan="2" valign="top" width="20%"><b>Circle 3</b><br>Processes and threads</td><td><a href="https://github.com/diegomontanari/42-philosophers"><b>philosophers</b></a></td><td>Five philosophers, five forks, no deadlock and no data race. <a href="https://diegomontanari.com/2026/03/21/il-problema-dei-filosofi-a-cena-una-sfida-di-programmazione-concorrente/">Article</a></td><td>Systems</td></tr>
 <tr><td><a href="https://github.com/diegomontanari/42-minishell"><b>minishell</b></a></td><td>A working shell: pipes, redirections, variables, signals. Built with pscarcin.</td><td>Systems</td></tr>
-<tr><td rowspan="4" valign="top" width="20%"><b>Circle 4</b><br>Networks, graphics, C++</td><td><a href="https://github.com/diegomontanari/42-NetPractice"><b>NetPractice</b></a></td><td>Ten broken networks to fix by hand. <a href="https://diegomontanari.com/2026/09/06/sai-davvero-come-funziona-internet-net-practice-42/">Article</a></td><td>Systems</td></tr>
+<tr><td rowspan="3" valign="top" width="20%"><b>Circle 4</b><br>Networks, graphics, C++</td><td><a href="https://github.com/diegomontanari/42-NetPractice"><b>NetPractice</b></a></td><td>Ten broken networks to fix by hand. <a href="https://diegomontanari.com/2026/09/06/sai-davvero-come-funziona-internet-net-practice-42/">Article</a></td><td>Systems</td></tr>
 <tr><td><a href="https://github.com/diegomontanari/42-miniRT"><b>miniRT</b></a></td><td>A ray tracer: spheres, planes, cylinders, light and shadow. <b>In progress.</b></td><td>Algorithms</td></tr>
 <tr><td><a href="https://github.com/diegomontanari/42-CPP"><b>C++ 00 to 04</b></a></td><td>From classes to polymorphism.</td><td>Foundations</td></tr>
-<tr><td><b>Inception</b></td><td>A small web infrastructure in Docker containers. Done, code not published.</td><td>Systems</td></tr>
-<tr><td rowspan="2" valign="top" width="20%"><b>Circle 5</b><br>Coming next</td><td><b>webserv</b></td><td>An HTTP server in C++.</td><td>Systems</td></tr>
-<tr><td><b>C++ 05 to 09</b></td><td>Exceptions, templates and the STL.</td><td>Foundations</td></tr>
-<tr><td rowspan="1" valign="top" width="20%"><b>Circle 6</b><br>The last one</td><td><b>ft_transcendence</b></td><td>The final project, a full web application.</td><td>Systems</td></tr>
+<tr><td rowspan="3" valign="top" width="20%"><b>Circle 5</b><br>Servers and containers</td><td><b>Inception</b></td><td>A small web infrastructure in Docker containers. Done, code not published.</td><td>Systems</td></tr>
+<tr><td><b>webserv</b></td><td>An HTTP server in C++. <b>Next.</b></td><td>Systems</td></tr>
+<tr><td><b>C++ 05 to 09</b></td><td>Exceptions, templates and the STL. <b>Next.</b></td><td>Foundations</td></tr>
+<tr><td rowspan="1" valign="top" width="20%"><b>Circle 6</b><br>The last one</td><td><b>ft_transcendence</b></td><td>The final project, a full web application. <b>Next.</b></td><td>Systems</td></tr>
 </table>
 
 ## Exams
