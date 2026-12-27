@@ -23,7 +23,7 @@ The **Common Core** is the main path. It is made of circles, and a circle opens 
 <tr>
 <td width="25%" align="center"><a href="https://github.com/diegomontanari-42/42-Push_swap"><img src="img/push_swap.webp" width="100%" alt="push_swap sorting numbers"></a><br><b>push_swap</b></td>
 <td width="25%" align="center"><a href="https://github.com/diegomontanari-42/42-fractol"><img src="img/fractol.webp" width="100%" alt="A Julia fractal"></a><br><b>fract-ol</b></td>
-<td width="25%" align="center"><a href="https://github.com/diegomontanari/42-miniRT"><img src="img/minirt.webp" width="100%" alt="A scene drawn by miniRT"></a><br><b>miniRT</b></td>
+<td width="25%" align="center"><a href="https://github.com/diegomontanari-42/42-miniRT"><img src="img/minirt.webp" width="100%" alt="A scene drawn by miniRT"></a><br><b>miniRT</b></td>
 <td width="25%" align="center"><a href="https://github.com/diegomontanari-42/42-philosophers"><img src="img/philosophers.svg" width="100%" alt="The turns of five philosophers"></a><br><b>philosophers</b></td>
 </tr>
 </table>
@@ -40,7 +40,7 @@ The **Common Core** is the main path. It is made of circles, and a circle opens 
 <tr><td rowspan="2" valign="top" width="20%"><b>Circle 3</b><br>Processes and threads</td><td><a href="https://github.com/diegomontanari-42/42-philosophers"><b>philosophers</b></a></td><td>Five philosophers, five forks, no deadlock and no data race. <a href="https://diegomontanari.com/2026/03/21/il-problema-dei-filosofi-a-cena-una-sfida-di-programmazione-concorrente/">Article</a></td><td>Systems</td></tr>
 <tr><td><a href="https://github.com/diegomontanari-42/42-minishell"><b>minishell</b></a></td><td>A working shell: pipes, redirections, variables, signals. Built with pscarcin.</td><td>Systems</td></tr>
 <tr><td rowspan="3" valign="top" width="20%"><b>Circle 4</b><br>Networks, graphics, C++</td><td><a href="https://github.com/diegomontanari-42/42-NetPractice"><b>NetPractice</b></a></td><td>Ten broken networks to fix by hand. <a href="https://diegomontanari.com/2026/09/06/sai-davvero-come-funziona-internet-net-practice-42/">Article</a></td><td>Systems</td></tr>
-<tr><td><a href="https://github.com/diegomontanari/42-miniRT"><b>miniRT</b></a></td><td>A ray tracer: spheres, planes, cylinders, light and shadow. <b>In progress.</b></td><td>Algorithms</td></tr>
+<tr><td><a href="https://github.com/diegomontanari-42/42-miniRT"><b>miniRT</b></a></td><td>A ray tracer: spheres, planes, cylinders, light and shadow. <b>In progress.</b></td><td>Algorithms</td></tr>
 <tr><td><a href="https://github.com/diegomontanari-42/42-CPP"><b>C++ 00 to 04</b></a></td><td>From classes to polymorphism.</td><td>Foundations</td></tr>
 <tr><td rowspan="3" valign="top" width="20%"><b>Circle 5</b><br>Servers and containers</td><td><b>Inception</b></td><td>A small web infrastructure in Docker containers. <b>Next.</b></td><td>Systems</td></tr>
 <tr><td><b>webserv</b></td><td>An HTTP server in C++. <b>Next.</b></td><td>Systems</td></tr>
@@ -63,7 +63,7 @@ The exercises I practised on before each exam, solved in C.
 
 <table>
 <tr><td><b>Foundations: C and C++</b></td><td><a href="https://github.com/diegomontanari-42/42-libft">libft</a> · <a href="https://github.com/diegomontanari-42/42-ft_printf">ft_printf</a> · <a href="https://github.com/diegomontanari-42/42-get_next_line">get_next_line</a> · <a href="https://github.com/diegomontanari-42/42-CPP">C++ 00 to 04</a></td></tr>
-<tr><td><b>Algorithms and graphics</b></td><td><a href="https://github.com/diegomontanari-42/42-Push_swap">push_swap</a> · <a href="https://github.com/diegomontanari-42/42-fractol">fract-ol</a> · <a href="https://github.com/diegomontanari/42-miniRT">miniRT</a></td></tr>
+<tr><td><b>Algorithms and graphics</b></td><td><a href="https://github.com/diegomontanari-42/42-Push_swap">push_swap</a> · <a href="https://github.com/diegomontanari-42/42-fractol">fract-ol</a> · <a href="https://github.com/diegomontanari-42/42-miniRT">miniRT</a></td></tr>
 <tr><td><b>Systems and networks</b></td><td><a href="https://github.com/diegomontanari-42/42-Born2beRoot">Born2beRoot</a> · <a href="https://github.com/diegomontanari-42/42-minitalk">minitalk</a> · <a href="https://github.com/diegomontanari-42/42-philosophers">philosophers</a> · <a href="https://github.com/diegomontanari-42/42-minishell">minishell</a> · <a href="https://github.com/diegomontanari-42/42-NetPractice">NetPractice</a></td></tr>
 </table>
 
