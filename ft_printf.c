@@ -48,7 +48,8 @@ int	ft_printf(const char *s, ...)
 		}
 		else
 			ft_print_char(*s, &count); // If I pass the value directly into other functions, any increment will only have a local scope and count will not be recognized. By passing a pointer, changes affect the original variable (because the memory adress, "the cell" is one.)
-		s++;
+		if (*s)
+			s++;
 	}
 	va_end(args);
 	return (count);
