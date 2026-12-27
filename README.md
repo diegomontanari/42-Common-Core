@@ -4,7 +4,7 @@
 
 **Everything I built at 42 Roma, in one place.** Each project lives in its own repository: this page is the map.
 
-[What is 42](#what-is-42) · [Projects](#projects) · [By topic](#by-topic) · [Try one](#try-one)
+[What is 42](#what-is-42) · [Projects](#projects) · [Exams](#exams) · [By topic](#by-topic) · [Try one](#try-one)
 
 ## What is 42
 
@@ -48,13 +48,24 @@ The **Common Core** is the main path. It is made of circles, and a circle opens 
 <tr><td rowspan="1" valign="top" width="20%"><b>Circle 6</b><br>The last one</td><td><b>ft_transcendence</b></td><td>The final project, a full web application.</td><td>Systems</td></tr>
 </table>
 
+## Exams
+
+The exercises I practised on before each exam, solved in C.
+
+<table>
+<tr><th align="left">Exam</th><th align="left">What it covers</th><th align="left">Inside</th></tr>
+<tr><td><a href="https://github.com/diegomontanari/42-Exam02"><b>Exam&nbsp;02</b></a></td><td>C basics, from strings and bits to linked lists.</td><td>38&nbsp;exercises,&nbsp;4&nbsp;levels</td></tr>
+<tr><td><a href="https://github.com/diegomontanari/42-Exam03"><b>Exam&nbsp;03</b></a></td><td>Rewriting <code>scanf</code>, then backtracking: n queens, permutations, subsets.</td><td>7&nbsp;exercises,&nbsp;2&nbsp;levels</td></tr>
+<tr><td><a href="https://github.com/diegomontanari/42-exam04"><b>Exam&nbsp;04</b></a></td><td>Processes, pipes and signals, then parsing.</td><td>5&nbsp;exercises,&nbsp;2&nbsp;levels</td></tr>
+</table>
+
 ## By topic
 
-| | |
-|:--|:--|
-| **Foundations: C and C++** | [libft](https://github.com/diegomontanari/42-libft) · [ft_printf](https://github.com/diegomontanari/42-ft_printf) · [get_next_line](https://github.com/diegomontanari/42-get_next_line) · [C++ 00 to 04](https://github.com/diegomontanari/42-CPP) |
-| **Algorithms and graphics** | [push_swap](https://github.com/diegomontanari/42-Push_swap) · [fract-ol](https://github.com/diegomontanari/42-fractol) · [miniRT](https://github.com/diegomontanari/42-miniRT) |
-| **Systems and networks** | [Born2beRoot](https://github.com/diegomontanari/42-Born2beRoot) · [minitalk](https://github.com/diegomontanari/42-minitalk) · [philosophers](https://github.com/diegomontanari/42-philosophers) · [minishell](https://github.com/diegomontanari/42-minishell) · [NetPractice](https://github.com/diegomontanari/42-NetPractice) |
+<table>
+<tr><td><b>Foundations: C and C++</b></td><td><a href="https://github.com/diegomontanari/42-libft">libft</a> · <a href="https://github.com/diegomontanari/42-ft_printf">ft_printf</a> · <a href="https://github.com/diegomontanari/42-get_next_line">get_next_line</a> · <a href="https://github.com/diegomontanari/42-CPP">C++ 00 to 04</a></td></tr>
+<tr><td><b>Algorithms and graphics</b></td><td><a href="https://github.com/diegomontanari/42-Push_swap">push_swap</a> · <a href="https://github.com/diegomontanari/42-fractol">fract-ol</a> · <a href="https://github.com/diegomontanari/42-miniRT">miniRT</a></td></tr>
+<tr><td><b>Systems and networks</b></td><td><a href="https://github.com/diegomontanari/42-Born2beRoot">Born2beRoot</a> · <a href="https://github.com/diegomontanari/42-minitalk">minitalk</a> · <a href="https://github.com/diegomontanari/42-philosophers">philosophers</a> · <a href="https://github.com/diegomontanari/42-minishell">minishell</a> · <a href="https://github.com/diegomontanari/42-NetPractice">NetPractice</a></td></tr>
+</table>
 
 ## Try one
 
