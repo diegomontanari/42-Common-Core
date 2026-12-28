@@ -48,6 +48,8 @@ The **Common Core** is the main path. It is made of circles, and a circle opens 
 <tr><td rowspan="1" valign="top" width="20%"><b>Circle 6</b><br>The last one</td><td><b>ft_transcendence</b></td><td>The final project, a full web application. <b>Next.</b></td><td>Systems</td></tr>
 </table>
 
+The articles open in Italian: you can switch to English or French at the bottom right of the page.
+
 ## Exams
 
 The exercises I practised on before each exam, solved in C.
