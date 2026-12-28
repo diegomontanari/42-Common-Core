@@ -81,4 +81,4 @@ The output is the list of moves that sorts the numbers.
 
 ---
 
-Articles are in Italian. More about me on [my profile](https://github.com/diegomontanari) and on [diegomontanari.com](https://diegomontanari.com/).
+More about me on [my profile](https://github.com/diegomontanari) and on [diegomontanari.com](https://diegomontanari.com/).
