@@ -41,10 +41,10 @@ The **Common Core** is the main path. It is made of circles, and a circle opens 
 <tr><td><a href="minishell"><b>minishell</b></a></td><td>A working shell: pipes, redirections, variables, signals. Built with pscarcin.</td><td>Systems</td></tr>
 <tr><td rowspan="3" valign="top" width="20%"><b>Circle 4</b><br>Networks, graphics, C++</td><td><a href="netpractice"><b>NetPractice</b></a></td><td>Ten broken networks to fix by hand. <a href="https://diegomontanari.com/2026/09/06/sai-davvero-come-funziona-internet-net-practice-42/">Article</a></td><td>Systems</td></tr>
 <tr><td><a href="https://github.com/diegomontanari-42/42-miniRT"><b>miniRT</b></a></td><td>A ray tracer: spheres, planes, cylinders, light and shadow. <b>In progress.</b></td><td>Algorithms</td></tr>
-<tr><td><a href="cpp"><b>C++ 00 to 04</b></a></td><td>From classes to polymorphism.</td><td>Foundations</td></tr>
+<tr><td><a href="cpp"><b>C++ 00 to 05</b></a></td><td>From classes to exceptions.</td><td>Foundations</td></tr>
 <tr><td rowspan="3" valign="top" width="20%"><b>Circle 5</b><br>Servers and containers</td><td><b>Inception</b></td><td>A small web infrastructure in Docker containers. <b>Next.</b></td><td>Systems</td></tr>
 <tr><td><b>webserv</b></td><td>An HTTP server in C++. <b>Next.</b></td><td>Systems</td></tr>
-<tr><td><b>C++ 05 to 09</b></td><td>Exceptions, templates and the STL. <b>Next.</b></td><td>Foundations</td></tr>
+<tr><td><b>C++ 06 to 09</b></td><td>Casts, templates and the STL. <b>Next.</b></td><td>Foundations</td></tr>
 <tr><td rowspan="1" valign="top" width="20%"><b>Circle 6</b><br>The last one</td><td><b>ft_transcendence</b></td><td>The final project, a full web application. <b>Next.</b></td><td>Systems</td></tr>
 </table>
 
@@ -64,7 +64,7 @@ The exercises I practised on before each exam, solved in C.
 ## By topic
 
 <table>
-<tr><td><b>Foundations: C and C++</b></td><td><a href="libft">libft</a> · <a href="ft_printf">ft_printf</a> · <a href="get_next_line">get_next_line</a> · <a href="cpp">C++ 00 to 04</a></td></tr>
+<tr><td><b>Foundations: C and C++</b></td><td><a href="libft">libft</a> · <a href="ft_printf">ft_printf</a> · <a href="get_next_line">get_next_line</a> · <a href="cpp">C++ 00 to 05</a></td></tr>
 <tr><td><b>Algorithms and graphics</b></td><td><a href="push_swap">push_swap</a> · <a href="fract-ol">fract-ol</a> · <a href="https://github.com/diegomontanari-42/42-miniRT">miniRT</a></td></tr>
 <tr><td><b>Systems and networks</b></td><td><a href="born2beroot">Born2beRoot</a> · <a href="minitalk">minitalk</a> · <a href="philosophers">philosophers</a> · <a href="minishell">minishell</a> · <a href="netpractice">NetPractice</a></td></tr>
 </table>

@@ -1,6 +1,6 @@
 # 42 C++ modules
 
-The first five C++ modules of the 42 Common Core, in **C++98**: from the first class to abstract classes. Each exercise has its own folder and its own Makefile.
+The first six C++ modules of the 42 Common Core, in **C++98**: from the first class to exceptions. Each exercise has its own folder and its own Makefile.
 
 ```sh
 cd CPP02/ex03
@@ -52,5 +52,11 @@ make
 | [ex00](CPP04/ex00) | `polymorphism` | Virtual functions, and what happens without them |
 | [ex01](CPP04/ex01) | `brain` | Deep copies |
 | [ex02](CPP04/ex02) | `abstract` | A class that cannot be instantiated |
+
+## CPP05: Exceptions
+
+| Exercise | Program | What it does |
+|:--|:--|:--|
+| [ex00](CPP05/ex00) | `bureaucrat` | A grade that cannot go out of range, or an exception is thrown |
 
 Part of my [42 Common Core](https://github.com/diegomontanari/42-Common-Core).
