@@ -1,0 +1,7 @@
+*.o
+miniRT
+*.a
+minilibx-linux/Makefile.gen
+minilibx-linux/test/Makefile.gen
+minilibx-linux/test/mlx-test
+objs/
